@@ -1,0 +1,7 @@
+"use client";
+import { useState } from "react";
+export default function Account(){
+ const [mode,setMode]=useState<"login"|"register">("login");
+ const [submitted,setSubmitted]=useState(false);
+ return <div className="container page-pad account-wrap"><div className="account-card"><span className="eyebrow">WELCOME TO VELORA</span><h1>{mode==="login"?<>Welcome <em>back.</em></>:<>Create <em>your account.</em></>}</h1><p>{mode==="login"?"Sign in to keep your orders and saved pieces together.":"Create a profile for a more personal VELORA experience."}</p>{submitted?<div className="inline-success" role="status">Demo form submitted. Account authentication is not connected yet.</div>:<form onSubmit={e=>{e.preventDefault();setSubmitted(true);}}><label>Email address<input type="email" required autoComplete="email" placeholder="you@example.com"/></label>{mode==="register"&&<label>Full name<input required autoComplete="name" placeholder="Your name"/></label>}<label>Password<input type="password" minLength={6} required autoComplete={mode==="login"?"current-password":"new-password"} placeholder="At least 6 characters"/></label><button className="btn btn-dark full-btn">{mode==="login"?"SIGN IN":"CREATE ACCOUNT"}</button></form>}<button className="text-link mode-switch" onClick={()=>{setMode(mode==="login"?"register":"login");setSubmitted(false);}}>{mode==="login"?"NEW TO VELORA? CREATE AN ACCOUNT":"ALREADY A MEMBER? SIGN IN"}</button></div></div>
+}
